@@ -153,39 +153,72 @@ backend:
 frontend:
   - task: "Dashboard UI Implementation"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/App.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Created complete dashboard UI with stats cards showing Bitcoin price, total invested, current value, profit/loss"
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - Dashboard UI working excellently. All stats cards display correctly: Bitcoin price ($115,094), Total Invested, Current Value, and Profit/Loss with percentage. Chart integration working with 'Evolução do Investimento em Bitcoin' showing blue 'Valor Investido' and orange 'Valor Atual' lines. Mobile responsiveness tested and working. Dashboard stats update correctly when purchases are added/deleted."
 
   - task: "Purchase Form Implementation"
     implemented: true
-    working: "NA"
+    working: false
     file: "/app/frontend/src/App.js"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented form to add new Bitcoin purchases with data_compra, valor_usd, quantidade_satoshi fields"
+      - working: false
+        agent: "testing"
+        comment: "❌ CRITICAL ISSUE - Auto-calculation of Satoshi has scaling error. Expected: 868,855,022 satoshi for $1000, but getting: 868,855 (off by factor of 1000). Formula should be: (USD / BTC_price) * 100,000,000. Currently appears to be: (USD / BTC_price) * 100,000. All other form functionality works: date input, USD input, read-only satoshi field with correct placeholder 'Calculado automaticamente', form submission successful."
 
   - task: "Purchase List with Delete"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/App.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Created purchase history table with delete functionality and current value calculations per purchase"
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - Purchase list and deletion working perfectly. Table displays all purchases with correct columns: Data da Compra, Valor USD, Quantidade (Satoshi), Valor Atual, Ações. Delete buttons work correctly, removing purchases from table and updating dashboard stats immediately. Current value calculations per purchase are accurate. Table updates dynamically after additions and deletions."
+
+  - task: "Auto-calculation of Satoshi"
+    implemented: true
+    working: false
+    file: "/app/frontend/src/App.js"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: false
+        agent: "testing"
+        comment: "❌ CRITICAL ISSUE - Satoshi auto-calculation has scaling error. The calculation is off by a factor of 1000. For $1000 at Bitcoin price $115,094: Expected 868,855,022 satoshi, Got 868,855. For $500: Expected 434,427,511, Got 434,428. For $2000: Expected 1,737,710,045, Got 1,737,710. The formula appears to be using * 100,000 instead of * 100,000,000. Field is correctly read-only with proper placeholder text."
+
+  - task: "Chart Integration"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - Chart integration working excellently. Chart.js implementation displays 'Evolução do Investimento em Bitcoin' with two lines: 'Valor Investido' (blue) and 'Valor Atual' (orange). Chart updates dynamically when purchases are added/deleted. Responsive design works on mobile. Chart shows proper evolution over time with cumulative values. Legend and title display correctly."
 
 metadata:
   created_by: "main_agent"
