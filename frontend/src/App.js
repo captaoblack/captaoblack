@@ -171,6 +171,82 @@ function App() {
     return new Date(dateString).toLocaleDateString('pt-BR');
   };
 
+  // Generate chart data
+  const chartData = useMemo(() => {
+    if (!dashboardData || !dashboardData.purchases.length) {
+      return null;
+    }
+
+    // Sort purchases by date
+    const sortedPurchases = [...dashboardData.purchases].sort((a, b) => 
+      new Date(a.data_compra) - new Date(b.data_compra)
+    );
+
+    const labels = [];
+    const investedData = [];
+    const currentValueData = [];
+    
+    let cumulativeInvested = 0;
+    let cumulativeSatoshi = 0;
+
+    sortedPurchases.forEach((purchase) => {
+      cumulativeInvested += purchase.valor_usd;
+      cumulativeSatoshi += purchase.quantidade_satoshi;
+      
+      const currentValue = (cumulativeSatoshi / 100000000) * dashboardData.bitcoin_price;
+      
+      labels.push(formatDate(purchase.data_compra));
+      investedData.push(cumulativeInvested);
+      currentValueData.push(currentValue);
+    });
+
+    return {
+      labels,
+      datasets: [
+        {
+          label: 'Valor Investido',
+          data: investedData,
+          borderColor: 'rgb(59, 130, 246)',
+          backgroundColor: 'rgba(59, 130, 246, 0.1)',
+          tension: 0.4,
+        },
+        {
+          label: 'Valor Atual',
+          data: currentValueData,
+          borderColor: 'rgb(249, 115, 22)',
+          backgroundColor: 'rgba(249, 115, 22, 0.1)',
+          tension: 0.4,
+        },
+      ],
+    };
+  }, [dashboardData]);
+
+  const chartOptions = {
+    responsive: true,
+    plugins: {
+      legend: {
+        position: 'top',
+      },
+      title: {
+        display: true,
+        text: 'Evolução do Investimento em Bitcoin',
+      },
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: {
+          callback: function(value) {
+            return new Intl.NumberFormat('pt-BR', {
+              style: 'currency',
+              currency: 'USD'
+            }).format(value);
+          }
+        }
+      }
+    },
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
