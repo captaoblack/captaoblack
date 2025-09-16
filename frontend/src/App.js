@@ -43,10 +43,55 @@ function App() {
       const response = await fetch(`${backendUrl}/api/dashboard-data`);
       const data = await response.json();
       setDashboardData(data);
+      setBitcoinPrice(data.bitcoin_price);
     } catch (error) {
       console.error('Erro ao buscar dados:', error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  // Fetch Bitcoin price for form calculations
+  const fetchBitcoinPrice = async () => {
+    try {
+      const response = await fetch(`${backendUrl}/api/bitcoin-price`);
+      const data = await response.json();
+      setBitcoinPrice(data.price_usd);
+    } catch (error) {
+      console.error('Erro ao buscar preço do Bitcoin:', error);
+    }
+  };
+
+  // Calculate satoshi amount based on USD value
+  const calculateSatoshi = async (valorUsd) => {
+    if (!valorUsd || valorUsd <= 0) {
+      setFormData(prev => ({ ...prev, quantidade_satoshi: '' }));
+      return;
+    }
+
+    setCalculatingSatoshi(true);
+    try {
+      // Use current Bitcoin price or fetch if not available
+      let currentPrice = bitcoinPrice;
+      if (!currentPrice) {
+        const response = await fetch(`${backendUrl}/api/bitcoin-price`);
+        const data = await response.json();
+        currentPrice = data.price_usd;
+        setBitcoinPrice(currentPrice);
+      }
+
+      // Calculate satoshi: (USD / BTC_price) * 100,000,000
+      const btcAmount = parseFloat(valorUsd) / currentPrice;
+      const satoshiAmount = Math.round(btcAmount * 100000000);
+      
+      setFormData(prev => ({ 
+        ...prev, 
+        quantidade_satoshi: satoshiAmount.toString() 
+      }));
+    } catch (error) {
+      console.error('Erro ao calcular satoshi:', error);
+    } finally {
+      setCalculatingSatoshi(false);
     }
   };
 
