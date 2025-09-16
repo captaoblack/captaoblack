@@ -383,15 +383,20 @@ function App() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Quantidade em Satoshi
+                  {calculatingSatoshi && (
+                    <span className="text-orange-500 text-xs ml-2">Calculando...</span>
+                  )}
                 </label>
                 <input
                   type="number"
                   value={formData.quantidade_satoshi}
-                  onChange={(e) => setFormData({...formData, quantidade_satoshi: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                  placeholder="0"
-                  required
+                  readOnly
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-600 cursor-not-allowed"
+                  placeholder="Calculado automaticamente"
                 />
+                <p className="text-xs text-gray-500 mt-1">
+                  Calculado automaticamente baseado no valor USD e preço atual do Bitcoin
+                </p>
               </div>
               <div className="md:col-span-3">
                 <button
