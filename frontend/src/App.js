@@ -31,6 +31,8 @@ function App() {
     valor_usd: '',
     quantidade_satoshi: ''
   });
+  const [bitcoinPrice, setBitcoinPrice] = useState(null);
+  const [calculatingSatoshi, setCalculatingSatoshi] = useState(false);
 
   const backendUrl = process.env.REACT_APP_BACKEND_URL;
 
