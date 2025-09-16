@@ -125,6 +125,19 @@ function App() {
     }
   };
 
+  // Handle USD value change and auto-calculate satoshi
+  const handleUsdChange = (e) => {
+    const value = e.target.value;
+    setFormData(prev => ({ ...prev, valor_usd: value }));
+    
+    // Debounce the calculation
+    const timeoutId = setTimeout(() => {
+      calculateSatoshi(value);
+    }, 500);
+
+    return () => clearTimeout(timeoutId);
+  };
+
   // Delete purchase
   const deletePurchase = async (purchaseId) => {
     try {
