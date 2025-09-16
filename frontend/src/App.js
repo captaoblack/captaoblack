@@ -374,7 +374,7 @@ function App() {
                   type="number"
                   step="0.01"
                   value={formData.valor_usd}
-                  onChange={(e) => setFormData({...formData, valor_usd: e.target.value})}
+                  onChange={handleUsdChange}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                   placeholder="0.00"
                   required
