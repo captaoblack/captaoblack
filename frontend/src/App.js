@@ -278,6 +278,13 @@ function App() {
       </header>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Chart Section */}
+        {chartData && (
+          <div className="bg-white rounded-xl shadow-sm p-6 border mb-8">
+            <Line data={chartData} options={chartOptions} />
+          </div>
+        )}
+
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <div className="bg-white rounded-xl shadow-sm p-6 border">
