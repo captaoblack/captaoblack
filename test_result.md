@@ -107,39 +107,48 @@ user_problem_statement: "Criar um dashboard que mostre o preço do bitcoin atual
 backend:
   - task: "Bitcoin Price API Integration"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented CoinGecko API integration for Bitcoin price fetching in /api/bitcoin-price endpoint"
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - GET /api/bitcoin-price successfully fetches current Bitcoin price from CoinGecko API. Returns proper JSON with price_usd and last_updated fields. Current price: $115,302.00. Response time acceptable and data validation passed."
 
   - task: "Bitcoin Purchase CRUD Operations"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented POST /api/purchases, GET /api/purchases, DELETE /api/purchases/{id} endpoints with MongoDB integration"
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - All CRUD operations working perfectly. POST /api/purchases creates purchases with proper UUID generation and MongoDB storage. GET /api/purchases retrieves all purchases correctly. DELETE /api/purchases/{id} successfully removes purchases and handles non-existent IDs with 404 status. Data validation and error handling working as expected."
 
   - task: "Dashboard Data API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented /api/dashboard-data endpoint that calculates total invested, current value, profit/loss with percentage"
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - GET /api/dashboard-data working excellently. Correctly calculates all metrics: total_purchases, total_invested_usd, total_satoshi, current_value_usd, profit_loss_usd, and profit_loss_percentage. Satoshi to BTC conversion (÷100,000,000) is accurate. Tested with multiple purchases showing 139.99% profit. All mathematical calculations verified and correct."
 
 frontend:
   - task: "Dashboard UI Implementation"
